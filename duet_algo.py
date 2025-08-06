@@ -43,6 +43,10 @@ from datetime import timedelta
 import googlemaps # for googlemaps API on determining optimal routing
 import time # used to pause between API requests (avoid rate limits)
 import unicodedata # FOR ANNOYING FIX
+import os # for API key security
+from dotenv import load_dotenv # to load .env file content
+
+load_dotenv() # load .env file content
 
 
 # 1. Preprocessing - queuing in data (spreadsheet)
@@ -212,7 +216,7 @@ def filter_with_optional_appointments(df, ride_time_minutes=25, buffer_minutes=1
     return df # return dataframe
 
 # Initialize API client* COME BACK TO THIS LATER
-gmaps = googlemaps.Client(key='AIzaSyBwoHyiVjlQHljFHylhF8_jOxkSmiR2jzM') # enables sending request to Google Maps services
+gmaps = googlemaps.Client(key=os.getenv("GOOGLE_MAPS_API_KEY")) # enables sending request to Google Maps services
 
 # Function to get travel times between all pickup locations in a group
 '''
@@ -434,7 +438,7 @@ def estimate_eta_for_single_group(df_group, gmaps_client, ride_duration_minutes=
 
 # === Example Test Driver Code ===
 if __name__ == '__main__':
-    gmaps = googlemaps.Client(key='AIzaSyBwoHyiVjlQHljFHylhF8_jOxkSmiR2jzM')
+    gmaps = googlemaps.Client(key=os.getenv("GOOGLE_MAPS_API_KEY"))
 
     # Load data
     df = pd.read_excel("Daily Manifest KST 2025.xlsx")
