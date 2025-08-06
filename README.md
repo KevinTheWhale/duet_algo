@@ -36,11 +36,15 @@ cd duet_algo
 ```
 
 ### 2. Set Up a virtual env.
+```
 python3 -m venv 
 source "name-of-your-virtual-env"/bin/activate
+```
 
 ### 3. Install Dependencies
+```
 pip install -r requirements.txt
+```
 
 ### 4. Set Up Your API Key
 Create .env file in project root folder then add the following then save:
@@ -48,8 +52,9 @@ GOOGLE_MAPS_API_KEY=your-api-key-here
 
 ### 5. Run the Script
 bash
+```
 python duet_algo.py
-
+```
 
 
 
